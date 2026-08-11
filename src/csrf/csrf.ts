@@ -123,10 +123,7 @@ export async function extractCsrfToken(request: Request, tokenFieldName: string)
     }
 
     const contentType = request.headers.get("Content-Type") ?? "";
-    if (
-        !contentType.includes("application/x-www-form-urlencoded") &&
-        !contentType.includes("multipart/form-data")
-    ) {
+    if (!contentType.includes("application/x-www-form-urlencoded") && !contentType.includes("multipart/form-data")) {
         return undefined;
     }
 
@@ -145,11 +142,7 @@ export function createCsrfFailureResponse(config: CsrfConfig): Response {
 /**
  * Append the session cookie to an existing response when a new session was created.
  */
-export function withSessionCookie(
-    response: Response,
-    session: SessionResolution,
-    sessionCookieName: string,
-): Response {
+export function withSessionCookie(response: Response, session: SessionResolution, sessionCookieName: string): Response {
     if (!session.isNew) {
         return response;
     }

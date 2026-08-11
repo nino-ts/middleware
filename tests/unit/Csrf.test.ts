@@ -27,11 +27,7 @@ function testConfig() {
     });
 }
 
-function requestWithSession(
-    url: string,
-    sessionId: string,
-    init: RequestInit = {},
-): Request {
+function requestWithSession(url: string, sessionId: string, init: RequestInit = {}): Request {
     const headers = new Headers(init.headers);
     headers.set("Cookie", `${TEST_COOKIE}=${encodeURIComponent(sessionId)}`);
     return createMockRequest(url, { ...init, headers });
